@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="mt-10 flex items-center justify-center h-screen">
+    <div class="w-full max-w-md">
+        <div class="w-full max-w-md bg-white rounded-lg p-6 shadow-lg">
+            <div class="text-center">
+                <h1 class="text-2xl font-semibold text-green-600 flex items-center justify-center">
+                    Update Todo
+                </h1>
+                <p class="text-gray-500 text-sm mt-1">
+                    Best online todo website for you
+                </p>
+            </div>
+
+            <!-- Form -->
+            <form class="space-y-4 mt-5" method="post">
+                {% csrf_token %}
+                <!-- Title -->
+                <div>
+                    <input type="text" placeholder="Title" value="{{ todo.title }}" name="title"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg text-gray-700 focus:outline-none focus:ring focus:ring-green-100" />
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <textarea placeholder="Description" name="description"
+                        class="w-full px-4 py-2 border border-gray-300 rounded-lg text-gray-700 focus:outline-none focus:ring focus:ring-green-100 h-20 resize-none">{{ todo.description }}</textarea>
+                </div>
+
+                <!-- Completed -->
+                <div>
+                    {% if todo.completed %}
+                    <input type="checkbox" name="completed" id="completed" checked>
+                    {% else %}
+                    <input type="checkbox" name="completed" id="completed">
+                    {% endif %}
+                    <label for="completed" class="ml-2">Completed</label>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit"
+                    class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white py-2 rounded-lg hover:from-green-600 hover:to-green-700 transition">
+                    Update Todo
+                </button>
+            </form>
+        </div>
+        <div class="flex items-center justify-end mt-10 gap-2">
+            <a href="{% url 'todos' %}" class="bg-gray-100 py-2 px-2 rounded-lg text-gray-500 font-medium">Go back</a>
+            <form action="{% url 'delete_todo' todo.id %}" method="post">
+                {% csrf_token %}
+                <button class="bg-red-700 py-2 px-2 rounded-lg text-gray-100 font-medium cursor-pointer">Delete</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
